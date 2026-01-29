@@ -1,0 +1,53 @@
+<% layout("layouts/boilerplate.ejs")%>
+
+    <body>
+        <br>
+        <div class="row">
+            <div class="col-8 offset-2">
+                <h3><b>Update listing</b></h3>
+                <br>
+                <form action="/listing/<%= prev._id %>?_method=PUT" method="post" novalidate
+                    class="needs-validation">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <textarea name="title" class="form-control" id="" required><%= prev.title %></textarea>
+                        <div class="valid-feedback">
+                            Title looks good!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea cols="60" class="form-control" rows="3" name="description" id=""
+                            required><%= prev.description %></textarea>
+                        <div class="invalid-feedback">Please enter the short description</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Url" class="form-label">Image Url</label>
+                        <textarea name="url" class="form-control" id="" required><%= prev.image.url %></textarea>
+                        <div class="invalid-feedback">Please enter the image url</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3  col-md-4">
+                            <label for="price" class="form-label">price</label>
+                            <textarea name="price" class="form-control" id="" required><%= prev.price %></textarea>
+                            <div class="invalid-feedback">Please enter the valid price</div>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label">Country</label>
+                            <textarea name="country" class="form-control" id="" required><%= prev.country %></textarea>
+                            <div class="invalid-feedback">Please enter the country</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <textarea name="location" class="form-control" id="" required><%= prev.location %></textarea>
+                        <div class="invalid-feedback">Please enter the location</div>
+                    </div>
+                    <br>
+                    <button class="btn btn-dark mb-3 update-btn offset-5">Update</button>
+                </form>
+            </div>
+        </div>
+        <!-- <script src="/js/script.js"></script> -->
+    </body>
