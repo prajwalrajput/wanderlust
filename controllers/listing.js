@@ -22,13 +22,15 @@ module.exports.showListing = async (req, res) => {
 
 
 module.exports.createListing = async (req, res, next) => {
-    let { title, description, url, price, location, country } = req.body;
+    let imageUrl = req.file.path;
+    let  imageFilename = req.file.filename;
+    let { title, description,  price, location, country } = req.body;
     let datalist = {
         title: title,
         description: description,
         image: {
-            filename: "listingimage",
-            url: url
+            filename: imageFilename,
+            url: imageUrl
         }, price: price,
         location: location,
         country: country,
@@ -47,24 +49,33 @@ module.exports.renderEditForm = async (req, res) => {
         req.flash("error","Listing you requested for does not exist !" )
         return res.redirect("/listing")
     }
-    res.render("listing/update.ejs", { prev });
+    let originalImage = prev.image.url;
+    originalImage= originalImage.replace("/upload", "/upload/w_250")     //cloudnary manipulation
+    res.render("listing/update.ejs", { prev, originalImage });
 }
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-    
+    let datalist = await listing.findByIdAndUpdate(id, {...req.body.listing})
     let { title, description, url, price, location, country } = req.body;
-    let datalist = {
-        title: title,
-        description: description,
-        image: {
-            filename: "listingimage",
-            url: url
-        }, price: price,
-        location: location,
-        country: country,
-    };
-    await listing.updateOne({ _id: id }, datalist);
+
+    if(typeof req.file !== 'undefined'){
+        let url = req.file.path;
+        let filename = req.file.filename;
+        datalist.image = {url, filename};
+        await datalist.save();
+    }
+    // let datalist = {
+    //     title: title,
+    //     description: description,
+    //     image: {
+    //         filename: "listingimage",
+    //         url: url
+    //     }, price: price,
+    //     location: location,
+    //     country: country,
+    // };
+    // await listing.updateOne({ _id: id }, datalist);
     req.flash("success", "Listing updated !")
     res.redirect(`/listing/${id}`);
 }

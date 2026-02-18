@@ -7,7 +7,7 @@
                 <h3><b>Update listing</b></h3>
                 <br>
                 <form action="/listing/<%= prev._id %>?_method=PUT" method="post" novalidate
-                    class="needs-validation">
+                    class="needs-validation" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="title" class="form-label">Title</label>
                         <textarea name="title" class="form-control" id="" required><%= prev.title %></textarea>
@@ -22,9 +22,13 @@
                         <div class="invalid-feedback">Please enter the short description</div>
                     </div>
                     <div class="mb-3">
-                        <label for="Url" class="form-label">Image Url</label>
-                        <textarea name="url" class="form-control" id="" required><%= prev.image.url %></textarea>
-                        <div class="invalid-feedback">Please enter the image url</div>
+                        Original Image 
+                        <br><br>
+                        <img src=<%= originalImage %> alt="">
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Upload new image</label>
+                        <input type="file" name="image" class="form-control"  >
                     </div>
 
                     <div class="row">

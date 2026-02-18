@@ -1,3 +1,7 @@
+if(process.env.NODE_ENV != "production"){
+    require('dotenv').config()
+}
+
 const express = require("express");
 const app = express();
 const mongoose = require('mongoose');
@@ -13,6 +17,7 @@ const listingRouter = require("./routes/listing.js")
 const reviewRouter = require("./routes/review.js")
 const userRouter = require("./routes/user.js")
 const session = require("express-session");
+const MongoStore = require('connect-mongo').default;
 const flash = require("connect-flash")
 const passport = require("passport")
 const LocalStrategy = require("passport-local")
@@ -26,8 +31,22 @@ app.use(methodOveride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "/public")))
 
+const db_url = process.env.ATLAS_URL;
+
+const store = MongoStore.create({
+    mongoUrl: db_url,
+    crypto :{
+        secret :"mySupersecretecode",
+    },
+    touchAfter: 24*36000 //24hrs
+ })
+
+ store.on("error",()=>{
+    console.log("Error in mongo session store ",err)
+ })
 
 const sessionOptions ={
+    store: store,
     secret : "mySupersecretecode",
     resave : false,
     saveUninitialized : true,
@@ -37,6 +56,8 @@ const sessionOptions ={
         httpOnly : true
     }
 }
+
+
 app.use(session(sessionOptions));
 app.use(flash())
 
@@ -53,7 +74,8 @@ passport.deserializeUser(user.deserializeUser());      //remove data
 main().then(() => { console.log("DB Connected ") }).catch(err => console.log(err));
 
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
+    // await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
+    await mongoose.connect(db_url);
 }
 
 app.use((req,res,next)=>{

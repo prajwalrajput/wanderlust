@@ -17,11 +17,8 @@ const listingSchema = new Schema({
     },
     description: String,
     image: {
-        filename: { type: String },
-        url: {
-            type: String,
-            set: (v) => v === "" ? "https://www.google.com/imgres?imgurl=..." : v
-        }
+        url: String,
+        filename: String,
     },
 
     price: Number,
